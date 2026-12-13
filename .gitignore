@@ -1,0 +1,46 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Secrets & environment configuration
+.env
+.env.*
+!.env.example
+
+# Local SQLite database & Flask session files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+queue.db
+instance/
+flask_session/
+
+# PyInstaller build & distribution outputs
+build/
+dist/
+*.exe
+
+# Temporary, log, and cookie files
+cookies.txt
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / editor configuration
+.vscode/
+.idea/
+
+# PlatformIO / ESP32 generated build files
+.pio/
+.pioenvs/
+.piolibdeps/
