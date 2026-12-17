@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['app/apps12.py'],
+    ['app/app.py'],
     pathex=['app'],
     binaries=[],
     datas=[('app/templates', 'templates'), ('app/static', 'static')],

@@ -1,5 +1,5 @@
 from flask import render_template, flash, redirect, url_for, request, jsonify
-from models import db
+from database.models import db
 
 def register_error_handlers(app):
     @app.errorhandler(404)

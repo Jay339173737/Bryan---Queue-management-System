@@ -10,7 +10,7 @@ from sqlalchemy.orm import joinedload
 from flask import session, flash, redirect, url_for
 from flask_socketio import SocketIO
 
-from models import db, QueueTicket, QueueCustomer, SystemConfig
+from database.models import db, QueueTicket, QueueCustomer, SystemConfig
 
 
 # --------------------------------------------------

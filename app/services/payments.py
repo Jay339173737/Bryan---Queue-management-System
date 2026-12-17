@@ -67,6 +67,40 @@ def create_checkout_session(line_items, batch_id, description,
     }
 
 
+def fetch_checkout_payment_status(checkout_id: str) -> str:
+    """Ask PayMongo directly whether a Checkout Session has been paid.
+
+    Returns 'paid', 'expired', 'pending', or '' on error.
+    """
+    if not PAYMONGO_ENABLED or not checkout_id:
+        return ""
+    try:
+        resp = _http_session.get(
+            f"{PAYMONGO_API}/checkout_sessions/{checkout_id}",
+            auth=_auth(),
+            timeout=(5, 10),
+        )
+        if resp.status_code != 200:
+            return ""
+        attrs = (resp.json().get("data") or {}).get("attributes") or {}
+        payments = attrs.get("payments") or []
+        for p in payments:
+            p_status = ((p.get("attributes") or {}).get("status") or "").lower()
+            if p_status == "paid":
+                return "paid"
+        pi = attrs.get("payment_intent") or {}
+        if isinstance(pi, dict):
+            pi_status = ((pi.get("attributes") or {}).get("status") or "").lower()
+            if pi_status == "succeeded":
+                return "paid"
+        sess_status = (attrs.get("status") or "").lower()
+        if sess_status == "expired":
+            return "expired"
+        return "pending"
+    except Exception:
+        return ""
+
+
 def verify_webhook(raw_body: bytes, signature_header: str) -> bool:
     """
     PayMongo-Signature format:  t=<ts>,te1=<hex>,li1=<hex> (or te=...,li=...)

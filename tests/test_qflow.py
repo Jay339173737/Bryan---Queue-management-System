@@ -23,7 +23,7 @@ os.environ["PAYMONGO_SECRET_KEY"] = ""
 os.environ["PAYMONGO_WEBHOOK_SECRET"] = "whsk_test_secret_123"
 os.environ["ALLOW_DEMO_PAYMENTS"] = "0"
 
-import apps12  # noqa: E402
+import app as apps12  # noqa: E402
 import services  # noqa: E402
 from models import (  # noqa: E402
     db,

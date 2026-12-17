@@ -1,7 +1,7 @@
 import click
 from datetime import datetime, timedelta
 from sqlalchemy.exc import IntegrityError
-from models import db, AdminUser, SystemConfig, QueueTicket
+from database.models import db, AdminUser, SystemConfig, QueueTicket
 
 #$env:FLASK_APP = "apps12.py"
 

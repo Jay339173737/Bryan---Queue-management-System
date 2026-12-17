@@ -13,7 +13,7 @@ APP_DIR = os.path.join(ROOT_DIR, "app")
 if APP_DIR not in sys.path:
     sys.path.insert(0, APP_DIR)
 
-import apps12  # noqa: E402
+import app as qflow_app  # noqa: E402
 
 
 if __name__ == "__main__":
@@ -26,8 +26,8 @@ if __name__ == "__main__":
     debug_mode = os.environ.get("FLASK_DEBUG", "0") == "1"
     port = int(os.environ.get("PORT", "5001"))
     print(f"Server Starting on http://localhost:{port} (debug={debug_mode})...")
-    apps12.socketio.run(
-        apps12.app,
+    qflow_app.socketio.run(
+        qflow_app.app,
         debug=debug_mode,
         host="0.0.0.0",
         port=port,
